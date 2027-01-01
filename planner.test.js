@@ -29,3 +29,29 @@ test('supply disruption and exact reserve requirement',()=>{
  rows[1].stock+=22
  a.equal(solve(rows).best.total,0)
 })
+
+test('dual bay optimizer agrees with independent partition search',()=>{
+ const rows=[...demo,{...demo[0],id:'X',part:'X',eta:11,stock:27}]
+ for(const hold of [0,10,21]){
+ let minimum=Infinity
+ for(let mask=1;mask<(1<<rows.length)-1;mask++){
+ const left=rows.filter((_,i)=>mask&(1<<i))
+ const right=rows.filter((_,i)=>!(mask&(1<<i)))
+ minimum=Math.min(minimum,solve(left,hold).best.total+solve(right,hold).best.total)
+ }
+ const {best,first}=solve(rows,hold,2)
+ a.equal(best.total,minimum)
+ for(const p of first){
+ const until=[0,hold,hold]
+ p.steps.forEach(s=>{
+ a.ok(s.start>=until[s.bay]&&s.start>=s.eta&&s.start>=p.steps[0].start)
+ until[s.bay]=s.end
+ })
+ }
+ }
+})
+test('capacity bounds and single truck with a second bay',()=>{
+ a.throws(()=>solve(demo,0,3))
+ a.equal(solve([demo[0]],0,2).best.time,24)
+})
+
