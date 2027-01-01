@@ -17,7 +17,7 @@ function solve(rows,hold=0){
  const steps=order.map(i=>{
  const r=rows[i],start=Math.max(time,r.eta),end=time=start+r.unload,ready=end+r.transfer,cover=r.stock/r.rate,loss=Math.max(0,ready-cover)
  total+=loss; peak=Math.max(peak,loss)
- return {...r,i,start,end,ready,cover,loss}
+ return {...r,i,start,end,ready,cover,loss,shortfall:Math.max(0,ready*r.rate-r.stock)}
  })
  return {steps,total,peak,time}
  }
@@ -43,3 +43,4 @@ function solve(rows,hold=0){
  return {fifo,best,first,count}
 }
 if(typeof module!=='undefined')module.exports={solve,demo}
+

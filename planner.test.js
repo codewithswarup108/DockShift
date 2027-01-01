@@ -19,3 +19,13 @@ test('all first choices bounded by optimum',()=>{
 test('reject duplicate lines and invalid inputs',()=>{
  for(const rows of [[],[demo[0],demo[0]],[{...demo[0],rate:0}]])a.throws(()=>solve(rows))
 })
+test('supply disruption and exact reserve requirement',()=>{
+ const rows=structuredClone(demo)
+ rows[1].eta=12
+ const {best}=solve(rows)
+ a.equal(best.steps[0].i,2)
+ a.equal(best.total,11)
+ a.equal(best.steps[1].shortfall,22)
+ rows[1].stock+=22
+ a.equal(solve(rows).best.total,0)
+})
