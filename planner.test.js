@@ -1,0 +1,21 @@
+const {test}=require('node:test'),a=require('node:assert/strict'),{solve,demo}=require('./planner')
+test('demonstration',()=>{
+ const {best,fifo,count}=solve(demo)
+ a.equal(count,6);a.equal(fifo.total,42);a.equal(best.total,0)
+ a.deepEqual(best.steps.map(s=>s.i),[1,2,0])
+})
+test('delayed supply permits intentional idle time',()=>{
+ const p=solve([demo[0],{...demo[1],eta:2}])
+ a.equal(p.best.steps[0].start,2);a.equal(p.best.total,0)
+})
+test('hold and transfer cause unavoidable losses',()=>{
+ a.equal(solve(demo,12).best.total,18)
+ a.equal(solve([demo[1]],4).best.total,1)
+})
+test('all first choices bounded by optimum',()=>{
+ const p=solve(demo)
+ for(const q of p.first)a.ok(q.total>=p.best.total)
+})
+test('reject duplicate lines and invalid inputs',()=>{
+ for(const rows of [[],[demo[0],demo[0]],[{...demo[0],rate:0}]])a.throws(()=>solve(rows))
+})
