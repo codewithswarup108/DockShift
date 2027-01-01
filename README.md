@@ -29,3 +29,7 @@ Use Node 24. Run npm test and npm start, then visit http://localhost:3061 or ope
 
 [Route Optimiser](https://devpost.com/software/route-optimiser) explored delivery ordering. [MediNexus](https://www.linkedin.com/posts/dhruv-dawar-84553b286_winner-sih2024-smartindiahackathon-activity-7274279631824797696-T4vY) explored supply availability. This independent implementation links stock coverage to unloading decisions and computes the reserve needed after resequencing.
 
+
+## Video walkthrough
+
+[Watch the 82-second narrated demo](https://dockshift-swarup.onrender.com/DockShift-Demo.mp4) or choose **Watch demo** in the app. The walkthrough uses captioned captures of the simulator with synthetic narration. It covers the dispatch problem at 0:00, stock entry at 0:16, rush hour at 0:32, a late truck at 0:49 and supervisor handoff at 1:09.

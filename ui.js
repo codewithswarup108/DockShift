@@ -92,3 +92,12 @@ function exportPlan(){
 }
 reset()
 
+
+function watchDemo(time=0){
+ const dialog=$('cinema'),video=$('movie')
+ if(!dialog.open)dialog.showModal()
+ video.currentTime=time
+ video.play().catch(()=>{ /* Native play remains available. */ })
+}
+$('cinema').addEventListener('close',()=>$('movie').pause())
+

@@ -4,3 +4,6 @@
 #recovery{margin-top:18px;padding:18px 24px;border-left:4px solid #225ede}.need,.confirm{border-top:1px solid #e0e5ed;padding-top:14px;margin-top:14px}.need h2{color:#b43d20;font-size:16px}.confirm{color:#00775b}aside hr{opacity:.25;margin:18px 0}.track{grid-template-columns:110px 1fr}.axis{margin-left:110px}.lane button{padding:0 2px}.lane{overflow:hidden}
 @media(max-width:600px){.axis{margin-left:0}.toolbar button,.toolbar label{font-size:12px}.toolbar .actions{gap:8px}.switch button{padding:7px 12px}#recovery{padding:14px}.heading{margin:18px 0}.lane{height:36px}.track{margin:5px 0}.lane button{font-size:11px}.metrics{flex-wrap:wrap}.metrics b{overflow-wrap:anywhere}.metrics div{max-width:30%}}
 
+
+.watch{color:#174eb4;border-color:#b6caec}#cinema{width:min(1000px,96vw);padding:20px}#cinema video{width:100%;max-height:62vh;background:#101f32;display:block;margin:16px 0;border-radius:9px}#cinema a{color:#174eb4;font-weight:600}#cinema p{color:#51657c;margin:14px 0 4px}.chapters{justify-content:flex-start;gap:6px}.chapters button{padding:6px 10px;font-size:13px}@media(max-width:600px){#cinema{padding:10px}.heading .actions{gap:5px}.heading button{padding:9px 7px;font-size:12px}}
+
